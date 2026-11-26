@@ -1,5 +1,5 @@
 from django.shortcuts import render,get_object_or_404
-from rest_framework.generics import ListAPIView
+from rest_framework.generics import ListAPIView,CreateAPIView,UpdateAPIView,RetrieveAPIView,DestroyAPIView
 from rest_framework import authentication,permissions
 from course_management.serializers import CourseSerializer
 from rest_framework.views import APIView

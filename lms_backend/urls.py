@@ -21,6 +21,8 @@ from rest_framework.authtoken.views import ObtainAuthToken
 from accounts.views import TrainerProfileRetrieveUpdate
 from course_management.views import CourseListCreateView
 from course_management.views import CourseRetrieveUpdateDeleteView
+from module_management.views import ModuleCreateView
+from module_management.views import ModuleRetriveUpdateDeleteView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -35,4 +37,8 @@ urlpatterns = [
     #course_management
     path("courses/",CourseListCreateView.as_view()),
     path("courses/<int:pk>/",CourseRetrieveUpdateDeleteView.as_view()),
+
+    #module_management
+    path("course/<int:pk>/module/",ModuleCreateView.as_view()),
+    path("module/<int:pk>/",ModuleRetriveUpdateDeleteView.as_view()),
 ]
