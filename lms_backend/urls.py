@@ -23,7 +23,8 @@ from course_management.views import CourseListCreateView
 from course_management.views import CourseRetrieveUpdateDeleteView
 from module_management.views import ModuleCreateView
 from module_management.views import ModuleRetriveUpdateDeleteView
-
+from lesson_management.views import LessonCreateView
+from lesson_management.views import LessonRetrieveUpdateDelete
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -41,4 +42,8 @@ urlpatterns = [
     #module_management
     path("course/<int:pk>/module/",ModuleCreateView.as_view()),
     path("module/<int:pk>/",ModuleRetriveUpdateDeleteView.as_view()),
+
+    #lesson
+    path("module/<int:pk>/lesson/",LessonCreateView.as_view()),
+    path("lesson/<int:pk>/",LessonRetrieveUpdateDelete.as_view()),
 ]

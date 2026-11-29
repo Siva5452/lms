@@ -1,11 +1,13 @@
-from django.shortcuts import render
+from django.shortcuts import render,get_object_or_404
 from rest_framework.generics import CreateAPIView,RetrieveAPIView,UpdateAPIView,DestroyAPIView
 from rest_framework import authentication,permissions
 from lesson_management.serializers import LessonSerializer
+from module_management.models import Module
+from lesson_management.models import Lesson
 # Create your views here.
 class LessonCreateView(CreateAPIView):
 
-    authentication=[authentication.TokenAuthentication]
+    authentication_classes=[authentication.TokenAuthentication]
 
     permission_classes=[permissions.IsAuthenticated]
 
@@ -15,4 +17,18 @@ class LessonCreateView(CreateAPIView):
 
         module_id=self.kwargs.get("pk")
 
-        module_object=
+        module_object=get_object_or_404(Module,id=module_id)
+
+        serializer.save(module=module_object,created_by=self.request.user)
+        
+class LessonRetrieveUpdateDelete(RetrieveAPIView,UpdateAPIView,DestroyAPIView):
+
+    authentication_classes=[authentication.TokenAuthentication]
+
+    permission_classes=[permissions.IsAuthenticated]
+
+    serializer_class=LessonSerializer
+
+    queryset=Lesson.objects.all()
+    
+         
