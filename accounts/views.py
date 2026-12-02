@@ -50,7 +50,7 @@ class TrainerProfileRetrieveUpdate(APIView):
 
 class StudentSignupView(CreateAPIView):
 
-    serializer_class=StudentProfile
+    serializer_class=StudentSerializer
 
 
 class StudentProfileRetrieveUpdateView(RetrieveAPIView,UpdateAPIView):
