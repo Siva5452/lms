@@ -31,6 +31,7 @@ from entrollment_management.views import EnrollmentListView
 from entrollment_management.views import EnrollmentCreateView
 from review_management.views import ReviewListCreateView
 from review_management.views import ReviewRetrieveUpdateDelete
+from task_management.views import TaskListCreateView,TaskRetrieveUpadteDeleteView
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -66,4 +67,8 @@ urlpatterns = [
 
     path("reviews/",ReviewListCreateView.as_view()),
     path("reviews/<int:pk>/",ReviewRetrieveUpdateDelete.as_view()),
+
+    #task
+    path("tasks/",TaskListCreateView.as_view()),
+    path("task/<int:pk>/",TaskRetrieveUpadteDeleteView.as_view()),
 ]

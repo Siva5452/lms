@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "entrollment_management",
     "review_management",
     "corsheaders",
+    "task_management",
 ]
 
 MIDDLEWARE = [
